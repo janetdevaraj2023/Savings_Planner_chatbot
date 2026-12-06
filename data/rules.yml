@@ -1,0 +1,79 @@
+version: "3.1"
+
+rules:
+  - rule: Greet the user
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Show help
+    steps:
+      - intent: help
+      - action: utter_help
+
+  - rule: Say goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Start the savings goal form
+    steps:
+      - intent: create_savings_goal
+      - action: savings_goal_form
+      - active_loop: savings_goal_form
+
+  - rule: Submit the savings goal form
+    condition:
+      - active_loop: savings_goal_form
+    steps:
+      - action: savings_goal_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_calculate_savings_plan
+
+  - rule: Update an existing savings goal
+    steps:
+      - intent: update_savings_goal
+      - action: action_calculate_savings_plan
+
+  - rule: Resolve a requested currency
+    steps:
+      - intent: choose_currency
+      - action: action_calculate_savings_plan
+
+  - rule: Start the what-if form
+    steps:
+      - intent: what_if_budget
+      - action: what_if_form
+      - active_loop: what_if_form
+
+  - rule: Submit the what-if form
+    condition:
+      - active_loop: what_if_form
+    steps:
+      - action: what_if_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_calculate_what_if
+
+  - rule: Show status
+    steps:
+      - intent: ask_status
+      - action: action_show_savings_status
+
+  - rule: Reset the goal
+    steps:
+      - intent: reset_goal
+      - action: action_reset_savings_goal
+
+  - rule: Answer a SEBI guide question
+    steps:
+      - intent: ask_financial_advice
+      - action: action_answer_financial_advice
+
+  - rule: Handle an NLU fallback
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default
