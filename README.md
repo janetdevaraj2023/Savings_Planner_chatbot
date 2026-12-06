@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Group 15 Savings Goal Planner
 
 A conversational savings planner for BITS Pilani WILP. It uses Rasa for dialogue, Streamlit for the chat interface, and retrieval over three financial education PDFs and a curated SEBI guide.
@@ -191,3 +192,8 @@ $body = @{text = 'Paste the message here'} | ConvertTo-Json
 - [GeeksforGeeks ChatterBot example](https://www.geeksforgeeks.org/python/chat-bot-in-python-using-chatterbot-module/)
 - [Machine Learning Mastery chatbot primer](https://machinelearningmastery.com/building-your-first-chatbot/)
 - [Expense Tracker Chatbot reference repository](https://github.com/Pallavi-Sinha-12/Expense-Tracker-Chatbot)
+=======
+# Savings_Planner_chatbot
+SaveWise is a conversational savings planner with session memory, EMI-aware recalculations, and optional local RAG for explanations with sources.
+This project is being developed by: 
+>>>>>>> 7d7fbedeea21281e0035266fd496964ef802370f
