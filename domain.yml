@@ -1,0 +1,182 @@
+version: "3.1"
+
+intents:
+  - greet
+  - create_savings_goal
+  - update_savings_goal
+  - provide_goal_details
+  - what_if_budget
+  - choose_currency
+  - ask_status
+  - reset_goal
+  - help
+  - goodbye
+  - ask_financial_advice
+  - nlu_fallback
+
+entities:
+  - goal_name
+  - deadline
+  - amount:
+      roles:
+        - target
+        - current
+        - monthly
+  - currency:
+      roles:
+        - target
+        - current
+        - monthly
+
+slots:
+  goal_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: goal_name
+  target_amount:
+    type: any
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: amount
+        role: target
+      - type: from_text
+        not_intent: [ask_status, reset_goal, help, goodbye, ask_financial_advice, choose_currency]
+        conditions:
+          - active_loop: savings_goal_form
+            requested_slot: target_amount
+          - active_loop: what_if_form
+            requested_slot: target_amount
+  current_savings:
+    type: any
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: amount
+        role: current
+      - type: from_text
+        not_intent: [ask_status, reset_goal, help, goodbye, ask_financial_advice, choose_currency]
+        conditions:
+          - active_loop: savings_goal_form
+            requested_slot: current_savings
+          - active_loop: what_if_form
+            requested_slot: current_savings
+  monthly_budget:
+    type: any
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: amount
+        role: monthly
+      - type: from_text
+        not_intent: [ask_status, reset_goal, help, goodbye, ask_financial_advice, choose_currency]
+        conditions:
+          - active_loop: what_if_form
+            requested_slot: monthly_budget
+  deadline:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: deadline
+      - type: from_text
+        not_intent: [ask_status, reset_goal, help, goodbye, ask_financial_advice, choose_currency]
+        conditions:
+          - active_loop: savings_goal_form
+            requested_slot: deadline
+  target_currency:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: currency
+        role: target
+  current_currency:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: currency
+        role: current
+  monthly_currency:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: currency
+        role: monthly
+  selected_currency:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: currency
+        intent: choose_currency
+  last_monthly_contribution:
+    type: float
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+forms:
+  savings_goal_form:
+    required_slots:
+      - target_amount
+      - current_savings
+      - deadline
+  what_if_form:
+    required_slots:
+      - target_amount
+      - current_savings
+      - monthly_budget
+
+responses:
+  utter_greet:
+    - text: |
+        Hello! I am the **Group #15 Savings Goal Planner**, powered by Rasa.
+        Tell me your target amount, current savings, and deadline, or type **help** for examples.
+
+        _Disclaimer: Responses are AI-generated for educational savings planning only and are not certified financial advice._
+
+  utter_help:
+    - text: |
+        **Examples**
+        - "I want to save ₹1,20,000 for a laptop by December 2027. I have ₹20,000 saved."
+        - "Change my target to ₹1,50,000 and move the deadline to June 2028."
+        - "What if I save ₹5,000 per month?"
+        - "Show my status" or "Reset my goal"
+        - "How does inflation affect my savings goal?"
+
+  utter_ask_target_amount:
+    - text: "What is your target savings amount? For example, 120000 INR."
+  utter_ask_current_savings:
+    - text: "How much have you already saved? You can say zero."
+  utter_ask_deadline:
+    - text: "What is your future deadline? For clarity, use a month name such as December 2027."
+  utter_ask_monthly_budget:
+    - text: "How much can you save each month?"
+  utter_goal_reset:
+    - text: "Your savings goal has been reset. Tell me your new target, current savings, and deadline when you are ready."
+      custom:
+        session_ended: false
+  utter_goodbye:
+    - text: "Thank you for using the Group #15 Savings Goal Planner. Goodbye!"
+      custom:
+        session_ended: true
+  utter_default:
+    - text: "I could not confidently understand that. Please rephrase it or type **help** for examples."
+
+actions:
+  - validate_savings_goal_form
+  - validate_what_if_form
+  - action_calculate_savings_plan
+  - action_calculate_what_if
+  - action_show_savings_status
+  - action_reset_savings_goal
+  - action_answer_financial_advice
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

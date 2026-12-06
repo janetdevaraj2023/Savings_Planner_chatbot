@@ -1,0 +1,30 @@
+version: "3.1"
+
+stories:
+  - story: Create then inspect a complete savings goal
+    steps:
+      - intent: create_savings_goal
+      - action: savings_goal_form
+      - active_loop: savings_goal_form
+      - active_loop: null
+      - action: action_calculate_savings_plan
+      - intent: ask_status
+      - action: action_show_savings_status
+
+  - story: Create and revise a goal
+    steps:
+      - intent: create_savings_goal
+      - action: savings_goal_form
+      - active_loop: savings_goal_form
+      - active_loop: null
+      - action: action_calculate_savings_plan
+      - intent: update_savings_goal
+      - action: action_calculate_savings_plan
+
+  - story: Calculate a what-if after a goal
+    steps:
+      - intent: what_if_budget
+      - action: what_if_form
+      - active_loop: what_if_form
+      - active_loop: null
+      - action: action_calculate_what_if

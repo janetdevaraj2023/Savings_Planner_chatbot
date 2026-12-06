@@ -1,0 +1,130 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - hello
+      - hi
+      - hey there
+      - good morning
+      - good evening
+      - hello savings planner
+
+  - intent: create_savings_goal
+    examples: |
+      - I want to save [₹]{"entity":"currency","role":"target"}[1,20,000]{"entity":"amount","role":"target"} for a [laptop](goal_name) by [December 2027](deadline) and I have [₹]{"entity":"currency","role":"current"}[20,000]{"entity":"amount","role":"current"} saved
+      - Help me build [₹]{"entity":"currency","role":"target"}[5 lakh]{"entity":"amount","role":"target"} for an [emergency fund](goal_name) by [June 2029](deadline); I currently have [₹]{"entity":"currency","role":"current"}[1 lakh]{"entity":"amount","role":"current"}
+      - My [home deposit](goal_name) target is [INR]{"entity":"currency","role":"target"} [800000]{"entity":"amount","role":"target"}, I have [INR]{"entity":"currency","role":"current"} [150000]{"entity":"amount","role":"current"}, deadline [March 2030](deadline)
+      - Plan [USD]{"entity":"currency","role":"target"} [10000]{"entity":"amount","role":"target"} for a [course](goal_name) by [2028-08-31](deadline); I saved [USD]{"entity":"currency","role":"current"} [2500]{"entity":"amount","role":"current"}
+      - I need [₹]{"entity":"currency","role":"target"}[3,00,000]{"entity":"amount","role":"target"} for a [car](goal_name) by [January 2029](deadline) and have [₹]{"entity":"currency","role":"current"}[50,000]{"entity":"amount","role":"current"}
+      - Start a savings goal
+      - Create a new goal for me
+      - I need help planning my savings
+      - Help me reach a financial goal
+      - I want to start saving for something
+
+  - intent: update_savings_goal
+    examples: |
+      - Change my target to [₹]{"entity":"currency","role":"target"}[1,50,000]{"entity":"amount","role":"target"}
+      - Move my deadline to [June 2028](deadline)
+      - Actually make the target [INR]{"entity":"currency","role":"target"} [200000]{"entity":"amount","role":"target"}
+      - Update my current savings to [₹]{"entity":"currency","role":"current"}[35,000]{"entity":"amount","role":"current"}
+      - I have now saved [USD]{"entity":"currency","role":"current"} [3000]{"entity":"amount","role":"current"}
+      - Push the deadline to [December 2029](deadline)
+      - Change this to an [education fund](goal_name)
+      - Revise my savings goal
+
+  - intent: provide_goal_details
+    examples: |
+      - [₹]{"entity":"currency","role":"target"}[2,00,000]{"entity":"amount","role":"target"}
+      - I already have [₹]{"entity":"currency","role":"current"}[25,000]{"entity":"amount","role":"current"}
+      - Current savings are [INR]{"entity":"currency","role":"current"} [50000]{"entity":"amount","role":"current"}
+      - The target is [USD]{"entity":"currency","role":"target"} [12000]{"entity":"amount","role":"target"}
+      - My deadline is [September 2028](deadline)
+      - [31 December 2029](deadline)
+      - I have [zero]{"entity":"amount","role":"current"} saved
+      - It is for a [wedding](goal_name)
+
+  - intent: what_if_budget
+    examples: |
+      - What if I can save [₹]{"entity":"currency","role":"monthly"}[5,000]{"entity":"amount","role":"monthly"} per month
+      - If I contribute [INR]{"entity":"currency","role":"monthly"} [10000]{"entity":"amount","role":"monthly"} monthly, when will I finish
+      - Show a timeline with [USD]{"entity":"currency","role":"monthly"} [500]{"entity":"amount","role":"monthly"} each month
+      - I can only put aside [₹]{"entity":"currency","role":"monthly"}[3,000]{"entity":"amount","role":"monthly"} a month
+      - Calculate using a monthly budget of [₹]{"entity":"currency","role":"monthly"}[8,000]{"entity":"amount","role":"monthly"}
+      - What if I save a fixed amount every month
+
+  - intent: choose_currency
+    examples: |
+      - Use [INR](currency)
+      - Convert everything to [USD](currency)
+      - Keep it in [EUR](currency)
+      - [rupees](currency)
+      - [dollars](currency)
+      - Use [₹](currency)
+
+  - intent: ask_status
+    examples: |
+      - show my status
+      - what is my current goal
+      - display my savings details
+      - where am I with my plan
+      - status
+      - option 1
+
+  - intent: reset_goal
+    examples: |
+      - reset my goal
+      - start over
+      - clear the savings plan
+      - create a fresh plan
+      - reset
+      - option 2
+
+  - intent: help
+    examples: |
+      - help
+      - what can you do
+      - show examples
+      - how do I use this
+      - menu
+      - option 3
+
+  - intent: goodbye
+    examples: |
+      - bye
+      - goodbye
+      - quit
+      - end the session
+      - see you later
+      - option 4
+
+  - intent: ask_financial_advice
+    examples: |
+      - How does inflation affect my savings goal?
+      - Explain asset allocation
+      - What does SEBI recommend for financial goal planning?
+      - How should I plan an emergency fund?
+      - What is investible surplus?
+      - Tell me about time horizon and risk
+      - How should I account for inflation?
+      - What is a goal corpus?
+
+  - synonym: INR
+    examples: |
+      - rupee
+      - rupees
+      - rs
+      - ₹
+
+  - synonym: USD
+    examples: |
+      - dollar
+      - dollars
+      - $
+
+  - synonym: EUR
+    examples: |
+      - euro
+      - euros
+      - €
