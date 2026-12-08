@@ -121,7 +121,7 @@ PROTECTED_WORDS = {
 AMOUNT_TOKEN_RE = (
     r"([-+]?\s*(?:₹|rs\.?|inr|\$|usd|€|eur)?\s*"
     r"\d[\d,]*(?:\.\d+)?"
-    r"\s*(?:k|lakhs?|lacs?|m|million)?"
+    r"\s*(?:k|thousands|hundreds|lakhs?|lacs?|m|million)?"
     r"\s*(?:rupees?|inr|dollars?|usd|euros?|eur)?)"
 )
 
