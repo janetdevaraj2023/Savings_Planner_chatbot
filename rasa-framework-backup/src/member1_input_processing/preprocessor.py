@@ -60,7 +60,7 @@ TYPO_CORRECTIONS = {
 
 AMOUNT_TOKEN_RE = (
     r"([-+]?\s*(?:₹|rs\.?|inr|\$|usd|€|eur)?\s*[\d,]+(?:\.\d+)?"
-    r"\s*(?:k|lakh|lakhs|lac|lacs|m|million)?\s*(?:rupees?|inr|dollars?|usd|euros?|eur)?)"
+    r"\s*(?:k|lakh|lakhs|lac|lacs|m|million|thousand|hundred)?\s*(?:rupees?|inr|dollars?|usd|euros?|eur)?)"
 )
 
 
