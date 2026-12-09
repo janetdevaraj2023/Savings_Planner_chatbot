@@ -12,4 +12,5 @@ dateparser>=1.2.0
 transformers>=4.40.0
 tiktoken>=0.14.0
 sentence-transformers>=6.3.0
+en-core-web-sm>=3.8.0
 
