@@ -34,11 +34,15 @@ def chunk_text(
     if not cleaned:
         return []
 
+    # Tokenize cleaned text using BPE Tokenizer. if Token length is in acceptable range 
+    # return the cleaned text as a chunk 
+       
     if _BPE_ENCODER is not None:
         tokens = _BPE_ENCODER.encode(cleaned)
         if len(tokens) <= chunk_size:
             return [cleaned] if len(tokens) >= min_tokens else []
-
+        # if Token length is more than chunk_size(200), split the tokens in to chunks of chunk_size 
+        # decode the tokens back to text and return the list of chunks
         chunks: list[str] = []
         step = max(chunk_size - overlap, 1)
         for start in range(0, len(tokens), step):
@@ -49,7 +53,8 @@ def chunk_text(
                 break
         return chunks
 
-    # Fallback if tiktoken is not installed
+    # Fallback if tiktoken is not installed 
+    # consider token size as 4 char. Keep the chunks that are having length more than 80  
     char_size, char_overlap = chunk_size * 4, overlap * 4
     chunks, start = [], 0
     while start < len(cleaned):
@@ -61,7 +66,10 @@ def chunk_text(
 
 
 def ingest_documents() -> None:
+    # Get records from the base knowledge base, if it exists
     records = json.loads(BASE_KB.read_text(encoding="utf-8")) if BASE_KB.exists() else []
+    # Read each doument/ markdown file present in the document directory and convert them in to chunks 
+    # append the chunks to existing records. Dump theaccumulated records in to json file to be used as KB for RAG
     if DOCS_DIR.exists():
         for fp in sorted(DOCS_DIR.glob("*")):
             if fp.suffix.lower() == ".pdf":

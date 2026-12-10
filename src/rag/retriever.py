@@ -32,6 +32,7 @@ class InvestmentGuideRAG:
         embedding_model: Optional[str] = None,
         min_score: float = 0.20,
     ) -> None:
+        # Setup default directory and knowledge base path if not provided
         data_dir = Path(__file__).resolve().parents[2] / "data"
         multi = data_dir / "rag_knowledge_base.json"
         default_path = multi if multi.exists() else data_dir / "investment_guide_kb.json"
@@ -40,6 +41,7 @@ class InvestmentGuideRAG:
         self.min_score = min_score
 
         # Try loading SentenceTransformer; fall back to scikit-learn TF-IDF if offline/blocked
+        # SentanceTransformer is a deeplearning model that convert text in to fixed size vectors (ebedding) 
         self._embedder = None
         self._doc_embeddings: np.ndarray = np.empty((0, 0), dtype=np.float32)
         self._vectorizer: Optional[TfidfVectorizer] = None
@@ -61,7 +63,7 @@ class InvestmentGuideRAG:
         self._build_index()
 
         self._client = None
-        self.model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model_name = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
         env_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
         if env_key and env_key != "your_gemini_api_key_here":
             try:
@@ -73,6 +75,9 @@ class InvestmentGuideRAG:
     def _build_index(self) -> None:
         if not self.documents:
             return
+        # Get the knowledge base content and convert them in to embeddings 
+        # using sentence transformer model. If the model is not available, 
+        # use TF-IDF vectorizer to convert the content in to vectors.
         corpus = [f"{d['title']}. {d['content']}" for d in self.documents]
 
         if self._embedder is not None:
@@ -100,6 +105,7 @@ class InvestmentGuideRAG:
             )
 
         if self._embedder is not None and self._doc_embeddings.size > 0:
+            # transform the query in to embeddings using SentrnceTransformer and calculate cosine similarity score
             q_emb = self._embedder.encode(
                 [query],
                 convert_to_numpy=True,
@@ -109,11 +115,13 @@ class InvestmentGuideRAG:
             scores = cosine_similarity(q_emb, self._doc_embeddings)[0]
             threshold = self.min_score
         else:
+            # Use TF-IDF vectorizer to convert the query in to vector and calculate linear kernel score
             assert self._vectorizer is not None and self._tfidf_matrix is not None
             q_vec = self._vectorizer.transform([query])
             scores = linear_kernel(q_vec, self._tfidf_matrix).ravel()
             threshold = 0.05
 
+        # Sort the scores in descending order and get the top_k indices. Filter the hits based on the threshold score.
         top_indices = np.argsort(scores)[::-1][:top_k]
         hits = [(float(scores[i]), self.documents[i]) for i in top_indices if float(scores[i]) >= threshold]
 
